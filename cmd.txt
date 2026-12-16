@@ -1,0 +1,44 @@
+Experiment12/
+│
+├── App.js
+│
+├── routes/
+│   └── authRoutes.js
+│
+├── middleware/
+│   └── authMiddleware.js
+
+npm install express jsonwebtoken bcrypt
+
+1. User Registration
+POST
+http://localhost:3000/register
+Select Body → raw → JSON.
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+2. User Login
+POST
+http://localhost:3000/login
+Body → raw → JSON.
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+3. Access Protected Route
+GET
+http://localhost:3000/profile
+•	Select Authorization.
+•	Choose Bearer Token.
+•	Paste the JWT token generated during login.
+
+4. Access Without Token
+GET
+http://localhost:3000/profile
+Do not provide any token.
+
+5. Access With Invalid Token
+Provide an incorrect token under Authorization → Bearer Token.
